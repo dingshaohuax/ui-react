@@ -14,14 +14,14 @@ Astro 把文档和演示打成一个静态站。Starlight 提供侧栏和搜索�
 
 ## 演示怎么接组件
 
-`src/pages/playground.astro` 对应 [`/playground/`](../../playground/)。它渲染 `src/components/demo.tsx`，后者从组件包名导入 Button 和 Input。演示要用 React 状态或事件时，`client:load` 会在浏览器激活它。
+`src/pages/playground.astro` 对应 [`/playground/`](../../playground/)。它渲染 `src/components/demo.tsx`，后者从组件包名导入 Button 和 Input。当前演示只需静态 HTML。需要 React 状态或事件时，再给 `<Demo />` 加上 `client:load`。
 
 ```astro
 ---
 import Demo from "../components/demo";
 ---
 
-<Demo client:load />
+<Demo />
 ```
 
 正文链接用相对路径，Astro 页面用 `import.meta.env.BASE_URL` 拼站内链接。这样部署到 Pages 子路径时也能打开。
